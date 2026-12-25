@@ -1,8 +1,8 @@
-﻿using Yatzy.HelperClasses.Die;
+﻿using Yatzy.HelperClasses.Dice;
 
-namespace Yatzy.Tests;
+namespace Yatzy.Tests.DieTests;
 
-public class DieTests
+public class DiceTests
 {
     private class FixedRandom : Random
     {
@@ -28,42 +28,42 @@ public class DieTests
     [Fact]
     public void Roll_SetsValueFromRandom()
     {
-        Die die = new(new FixedRandom());
+        Dice dice = new(new FixedRandom());
 
-        die.Roll();
+        dice.Roll();
 
-        Assert.Equal(4, die.Value);
+        Assert.Equal(4, dice.Value);
 
     }
 
     [Fact]
     public void Constructor_StoresMinAndMaxValue()
     {
-        Die die = new(
+        Dice dice = new(
             new FixedRandom(), 
             minValue: 0, 
             maxValue: 10
         );
 
-        Assert.Equal(0, die.DieMinValue);
-        Assert.Equal(10, die.DieMaxValue);
+        Assert.Equal(0, dice.DieMinValue);
+        Assert.Equal(10, dice.DieMaxValue);
     }
 
     [Fact]
     public void Constructor_WithcoutRange_IsSixSided()
     {
-        Die die = new(new FixedRandom());
-        Assert.Equal(1, die.DieMinValue);
-        Assert.Equal(6, die.DieMaxValue);
+        Dice dice = new(new FixedRandom());
+        Assert.Equal(1, dice.DieMinValue);
+        Assert.Equal(6, dice.DieMaxValue);
     }
 
     [Fact]
     public void Roll_IncludesMaxValue()
     {
         RecordingRandom random = new();
-        Die die = new(random, minValue: 1, maxValue: 6, RandomizeMode.Exclude);
+        Dice dice = new(random, minValue: 1, maxValue: 6, RandomRangeMode.Exclude);
 
-        die.Roll();
+        dice.Roll();
 
         Assert.Equal(1, random.Min);
         Assert.Equal(7, random.Max); // exclusive, so one above 6
