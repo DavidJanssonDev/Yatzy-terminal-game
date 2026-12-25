@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="Yatzy-terminal-game/Yatzy-terminal-game.csproj" />
+  <Project Path="Yatzy.Tests/Yatzy.Tests.csproj" />
+  <Project Path="Yatzy/Yatzy.csproj" />
 </Solution>
